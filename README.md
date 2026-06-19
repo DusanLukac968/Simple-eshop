@@ -1,2 +1,2 @@
 
-"# my_simple_eshop" 
+"# Simple-eshop" 
