@@ -1,0 +1,141 @@
+npm create vite@latest simple-eshop-frontend
+
+vyber:
+
+React
+JavaScript
+
+potom:
+
+cd simple-eshop-frontend
+npm install
+npm run dev
+
+Frontend bude bežať na:
+
+http://localhost:5173
+2️⃣ Povoliť CORS v Spring Boot
+
+Keď React volá backend, browser blokuje request bez CORS.
+
+Controller v Spring Boot:
+
+@RestController
+@RequestMapping("/api/products")
+@CrossOrigin(origins = "http://localhost:5173")
+@RequiredArgsConstructor
+public class ProductController {
+
+    private final ProductService productService;
+
+}
+
+Ale lepšie je globálne nastavenie:
+
+@Configuration
+public class CorsConfig {
+
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+
+                registry.addMapping("/**")
+                        .allowedOrigins("http://localhost:5173")
+                        .allowedMethods("*");
+            }
+        };
+    }
+}
+3️⃣ React request na backend
+
+V Reacte urobíme jednoduchý request.
+
+src/api/productApi.js
+
+export async function createProduct(product) {
+
+  const response = await fetch("http://localhost:8080/api/products", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(product)
+  });
+
+  return response.json();
+}
+4️⃣ React komponent
+
+ProductForm.jsx
+
+import { useState } from "react";
+import { createProduct } from "./api/productApi";
+
+function ProductForm() {
+
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const product = {
+      name: name,
+      description: description,
+      tags: []
+    };
+
+    await createProduct(product);
+
+    alert("Product created!");
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        placeholder="Product name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <input
+        placeholder="Description"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />
+
+      <button type="submit">Create product</button>
+    </form>
+  );
+}
+
+export default ProductForm;
+5️⃣ Použiť komponent
+
+App.jsx
+
+import ProductForm from "./ProductForm";
+
+function App() {
+  return (
+    <div>
+      <h1>Simple Eshop</h1>
+      <ProductForm />
+    </div>
+  );
+}
+
+export default App;
+6️⃣ Ako to celé funguje
+React Form
+    ↓
+fetch POST /api/products
+    ↓
+Spring Boot Controller
+    ↓
+ProductService
+    ↓
+Database

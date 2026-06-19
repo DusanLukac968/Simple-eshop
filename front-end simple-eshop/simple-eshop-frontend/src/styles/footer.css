@@ -1,0 +1,33 @@
+.footer {
+    background: #1a1132;
+    color: white;
+    width: 100%;
+    padding: 30px;
+    margin-top: 150px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-left,
+.footer-right{
+    width: 50%;
+}
+
+.footer-left {
+    text-align: left;
+    margin-left: 150px;
+}
+ 
+.footer-right{
+    text-align: right;
+    margin-right: 150px;
+}

@@ -1,0 +1,43 @@
+.grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-left: 150px;
+    margin-right: 150px;
+}
+
+.grid-card {
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    
+}
+
+.grid-card h3{
+    color: rgb(7, 7, 80);
+    text-align: center;
+}
+
+.grid-card:hover{
+    box-shadow: 0 4px 8px 0 rgba(45, 13, 188, 0.2), 0 6px 20px 0 rgba(31, 11, 183, 0.19);
+}
+
+.grid-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.grid-card img :hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.title-category-page{
+    text-align: center;
+    text-shadow: 1px 1px 2px rgb(31, 197, 64), 0 0 25px blue, 0 0 5px rgb(88, 88, 179);
+    color: #4b12dc;
+}
+
